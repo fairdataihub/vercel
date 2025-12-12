@@ -1,0 +1,35 @@
+{
+	"name": "fairdataihub-vercel",
+	"version": "1.0.0",
+	"description": "Scripts for managing Vercel account actions (deployments, projects, etc.)",
+	"main": "dist/main.js",
+	"scripts": {
+		"dev": "dotenv -e .env -- tsx ./src/main.ts",
+		"delete-old-deployments": "dotenv -e .env -- tsx ./src/delete-old-deployments.ts",
+		"build": "tsup --config build.ts",
+		"start": "dotenv -e .env -- node ./dist/main.js",
+		"lint": "biome check .",
+		"lint:fix": "biome check . --write",
+		"typecheck": "tsc --noEmit",
+		"format": "biome format --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.4",
+		"@types/node": "^18.11.18",
+		"tsup": "^8.1.0",
+		"tsx": "^4.20.6",
+		"typescript": "*"
+	},
+	"dependencies": {
+		"@vercel/sdk": "^1.0.0",
+		"dotenv": "^16.4.5",
+		"dotenv-cli": "^7.4.2",
+		"zod": "^3.21.4"
+	},
+	"author": "",
+	"license": "ISC",
+	"volta": {
+		"node": "22.12.0",
+		"yarn": "1.22.22"
+	}
+}
